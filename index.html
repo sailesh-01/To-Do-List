@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>The Editorial Taskmaster</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "inverse-primary": "#618bff", "on-primary-container": "#001e5a", "tertiary-fixed-dim": "#e28ce9",
+              "error-container": "#fb5151", "secondary": "#3a53b7", "background": "#f5f7f9", "error": "#b31b25",
+              "surface": "#f5f7f9", "primary-dim": "#0046bb", "surface-container": "#e5e9eb", "on-tertiary": "#ffeefb",
+              "primary-container": "#7b9cff", "on-tertiary-fixed-variant": "#681c73", "surface-tint": "#0050d4",
+              "on-tertiary-fixed": "#3e0047", "on-primary": "#f1f2ff", "surface-dim": "#d0d5d8", "on-background": "#2c2f31",
+              "on-secondary-fixed": "#00278f", "on-secondary": "#f2f1ff", "tertiary-container": "#f199f7",
+              "tertiary-fixed": "#f199f7", "error-dim": "#9f0519", "secondary-container": "#c7cfff", "on-error": "#ffefee",
+              "inverse-surface": "#0b0f10", "outline": "#747779", "tertiary": "#893c92", "surface-container-highest": "#d9dde0",
+              "secondary-dim": "#2c47ab", "on-secondary-container": "#223ea2", "inverse-on-surface": "#9a9d9f",
+              "primary": "#0050d4", "on-primary-fixed": "#000000", "on-primary-fixed-variant": "#00266e",
+              "tertiary-dim": "#7b2f85", "on-surface": "#2c2f31", "primary-fixed": "#7b9cff", "surface-container-low": "#eef1f3",
+              "surface-variant": "#d9dde0", "outline-variant": "#abadaf", "on-error-container": "#570008",
+              "on-secondary-fixed-variant": "#2d48ac", "on-surface-variant": "#595c5e", "primary-fixed-dim": "#658eff",
+              "secondary-fixed-dim": "#b4c1ff", "on-tertiary-container": "#5e106a", "surface-container-lowest": "#ffffff",
+              "surface-container-high": "#dfe3e6", "secondary-fixed": "#c7cfff", "surface-bright": "#f5f7f9"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"
+            },
+            "fontFamily": {
+              "headline": ["Manrope"], "display": ["Manrope"], "body": ["Inter"], "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+    <!-- TopAppBar -->
+    <header class="bg-[#f5f7f9] dark:bg-[#1a1c1e] docked full-width top-0 z-50">
+        <div class="max-w-5xl mx-auto flex justify-between items-center px-8 py-6">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[#0050d4] dark:text-[#7b9cff] text-3xl">task_alt</span>
+                <h1 class="text-2xl font-bold tracking-tighter text-[#0050d4] dark:text-[#7b9cff] font-['Manrope']">The Editorial Taskmaster</h1>
+            </div>
+            <div class="flex items-center gap-6">
+                <!-- App Controls -->
+                <button id="clearAllBtn" class="text-on-surface-variant hover:text-primary transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-xl">delete_sweep</span>
+                    <span class="font-body text-sm font-bold hidden md:block">Clear All</span>
+                </button>
+                <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant/15">
+                    <!-- Placeholder avatar to match original stitch UI exactly -->
+                    <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKW0sY1UgaRiqvrXlS0uI-re6x3NEWfYjO-kqQZaCECsKmoov7GTQ4CcIlmyHMiEiK2zymCtwPvYmJzY0eiMoaVeePDCYaUZb4GBYkcB2TysYsWApoeUm5DmVQhgobJKkr5lPTbbNv-V7Hx0Ywdomq5UJS3qAWjZ5MQvUUsh7iLjOc0xoQh2Gp0SGbYbz4zmGf1LXjibu9OaP6cCj0SrWRKgBK65A1pgpkKIFi79xuPmb-eAOTiGO8T3Z0vetPvprc4eKcbe6l-58"/>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-5xl mx-auto w-full px-8 pt-12 pb-24">
+        <!-- Zen Progress Bar -->
+        <div class="mb-12">
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <span class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Today's Focus</span>
+                    <h2 class="text-4xl font-headline font-extrabold tracking-tight mt-1" id="dateHeader">Today</h2>
+                </div>
+                <span class="text-primary font-bold font-display text-2xl" id="progressText">0%</span>
+            </div>
+            <div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                <div class="h-full bg-primary w-[0%] rounded-full transition-all duration-500" id="progressBar"></div>
+            </div>
+        </div>
+
+        <!-- Layout Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            
+            <!-- Left: Task Creation & Filters -->
+            <div class="lg:col-span-4 space-y-8 sticky top-6">
+                <!-- Input Section -->
+                <div class="bg-surface-container-lowest p-8 rounded-xl editorial-shadow">
+                    <h3 class="font-headline font-bold text-lg mb-6">Add New Intention</h3>
+                    <div class="space-y-4">
+                        <div class="relative">
+                            <input id="taskInput" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-4 text-on-surface placeholder:text-on-surface-variant/50 focus:ring-2 focus:ring-primary/40 transition-all outline-none font-body" placeholder="What needs focus?" type="text" autocomplete="off"/>
+                        </div>
+                        <button id="addBtn" class="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold py-4 rounded-xl scale-95 active:scale-90 hover:scale-100 transition-transform flex items-center justify-center gap-2 editorial-shadow">
+                            <span class="material-symbols-outlined">add</span>
+                            <span>Create Task</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter Section -->
+                <div class="flex flex-col gap-2" id="filtersContainer">
+                    <span class="text-on-surface-variant font-label text-xs uppercase tracking-widest mb-2 ml-1">Perspective</span>
+                    
+                    <button class="filter-btn active flex items-center justify-between px-6 py-4 rounded-full bg-primary text-on-primary font-bold transition-all" data-filter="all">
+                        <span class="flex items-center gap-3"><span class="material-symbols-outlined text-xl">list</span> All Tasks</span>
+                        <span class="text-xs bg-on-primary/20 px-2 py-0.5 rounded-full filter-count" id="countAll">0</span>
+                    </button>
+                    
+                    <button class="filter-btn flex items-center justify-between px-6 py-4 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-all" data-filter="pending">
+                        <span class="flex items-center gap-3"><span class="material-symbols-outlined text-xl">pending</span> Pending</span>
+                        <span class="text-xs bg-surface-container-highest px-2 py-0.5 rounded-full filter-count" id="countPending">0</span>
+                    </button>
+                    
+                    <button class="filter-btn flex items-center justify-between px-6 py-4 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-all" data-filter="completed">
+                        <span class="flex items-center gap-3"><span class="material-symbols-outlined text-xl">check_circle</span> Completed</span>
+                        <span class="text-xs bg-surface-container-highest px-2 py-0.5 rounded-full filter-count" id="countCompleted">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: Task List -->
+            <div class="lg:col-span-8">
+                <div id="taskList" class="space-y-6 min-h-[300px]">
+                    <!-- Tasks injected by JavaScript -->
+                </div>
+                
+                <!-- Empty State Visual Tip -->
+                <div id="emptyTpl" class="mt-12 p-8 rounded-2xl bg-white/40 backdrop-blur-xl border border-outline-variant/10 flex items-center gap-8 hidden">
+                    <img class="w-24 h-24 rounded-xl object-cover grayscale opacity-80" data-alt="minimalist desk setup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATKJvkOGMJML1mS4AftuEpZsCWuiWK8A98vKDJpZSXGpAURDXxvfAq_mhuXRWKCebjcvURA838UxXrlnuTx7XDSB4sZzuDr1i4f0KJ-_kkr96Dui4Zzb6NlxRlCjcyCeDNoOPAwGfuu6D194sus6_ey2fPIO7SxOEzdMSbvM4846fragbsETCpvVacRiB0hYyVkNwT_9iniIqqxjGm11MiEuTOiep63xDam1yBFIxVvINcm2S2FPwIeETMQwq8GglzxjXGep54zgA"/>
+                    <div>
+                        <h4 class="font-headline font-bold text-lg">Focus Sanctuary</h4>
+                        <p class="text-on-surface-variant font-body text-sm leading-relaxed mt-2">"Productivity is never an accident. It is always the result of a commitment to excellence, intelligent planning, and focused effort." — Paul J. Meyer</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-12 border-t border-[#abadaf]/15 mt-auto">
+        <div class="flex flex-col md:flex-row justify-center items-center gap-8 px-8">
+            <span class="font-['Inter'] text-sm text-[#595c5e] dark:text-[#abadaf]">© 2026 The Editorial Taskmaster</span>
+        </div>
+    </footer>
+
+    <!-- FAB for quick task on mobile -->
+    <button class="md:hidden fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full editorial-shadow flex items-center justify-center active:scale-90 transition-transform" onclick="document.getElementById('taskInput').focus()">
+        <span class="material-symbols-outlined text-2xl">add</span>
+    </button>
+    
+    <script src="script.js"></script>
+</body>
+</html>
